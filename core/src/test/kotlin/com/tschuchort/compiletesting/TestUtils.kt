@@ -43,5 +43,5 @@ fun assertClassLoadable(compileResult: KotlinCompilation.Result, className: Stri
  */
 fun classpathOf(dependency: String): File {
     val regex = Regex(".*$dependency\\.jar")
-    return ClassGraph().classpathFiles.first { classpath -> classpath.name.matches(regex) }
+    return ClassGraph().enableClasspath().classpathFiles.first { classpath -> classpath.name.matches(regex) }
 }
